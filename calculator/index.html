@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Free calculator tool: enter a per-minute psychic rate, minutes per reading and readings per month to see the cost per reading, per month and per year, compared side by side with flat per-answer pricing." />
+    <link rel="icon" href="data:," />
+    <title>Free Per-Minute Psychic Cost Calculator Tool</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["WebApplication", "SoftwareApplication"],
+      "name": "Per-Minute Psychic Cost Calculator",
+      "description": "Free calculator tool that converts a per-minute psychic reading rate into cost per reading, per month and per year, and compares it with flat per-answer pricing.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+    <style>
+      :root {
+        --bg: #faf4e6;
+        --panel: #fffdf6;
+        --panel-alt: #f3ead3;
+        --ink: #173f3b;
+        --ink-soft: #44605c;
+        --teal: #0e4f4a;
+        --teal-deep: #0a3a36;
+        --gold: #a97c14;
+        --gold-bright: #c1921d;
+        --line: #ddd0ab;
+        --field-bg: #ffffff;
+        --diff-bg: #eef3e4;
+        --diff-line: #b9c48d;
+        --pre-bg: #123c38;
+        --pre-ink: #f2ead2;
+        --shadow: 0 1px 3px rgba(23, 63, 59, 0.12);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a2422;
+          --panel: #10312e;
+          --panel-alt: #0d2a27;
+          --ink: #f3ecd9;
+          --ink-soft: #b9c9bf;
+          --teal: #2e8f83;
+          --teal-deep: #7fc4b8;
+          --gold: #d9a93c;
+          --gold-bright: #e7bd55;
+          --line: #2c554f;
+          --field-bg: #0a2422;
+          --diff-bg: #14332a;
+          --diff-line: #3f6b4a;
+          --pre-bg: #071a18;
+          --pre-ink: #eee4c8;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap {
+        max-width: 44rem;
+        margin: 0 auto;
+        padding: 1.5rem 1.1rem 3rem;
+      }
+      h1, h2 {
+        font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--teal-deep);
+      }
+      h1 { font-size: 2rem; margin: 0.4rem 0 0.6rem; }
+      h2 { font-size: 1.35rem; margin: 0 0 0.9rem; }
+      .lede { margin: 0 0 1.6rem; color: var(--ink-soft); max-width: 36rem; }
+      .rule { height: 3px; background: var(--gold); border: 0; margin: 0 0 1.4rem; width: 4.5rem; }
+      section.panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 1.3rem 1.2rem 1.4rem;
+        margin-bottom: 1.4rem;
+      }
+      .field { margin-bottom: 1.15rem; }
+      .field:last-child { margin-bottom: 0; }
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+        font-size: 0.98rem;
+      }
+      select, input[type="number"] {
+        width: 100%;
+        min-height: 3rem;
+        font-size: 1.05rem;
+        padding: 0.55rem 0.7rem;
+        border: 1.5px solid var(--teal);
+        border-radius: 8px;
+        background: var(--field-bg);
+        color: var(--ink);
+      }
+      select:focus, input[type="number"]:focus {
+        outline: 3px solid var(--gold-bright);
+        outline-offset: 1px;
+      }
+      .money { position: relative; }
+      .money span {
+        position: absolute;
+        left: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--ink-soft);
+        font-size: 1.05rem;
+        pointer-events: none;
+      }
+      .money input { padding-left: 1.7rem; }
+      .note { font-size: 0.88rem; color: var(--ink-soft); margin: 0.45rem 0 0; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      @media (max-width: 30rem) { .grid2 { grid-template-columns: 1fr; } }
+
+      table.compare {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 1rem;
+      }
+      table.compare th, table.compare td {
+        padding: 0.65rem 0.5rem;
+        text-align: right;
+        vertical-align: top;
+        border-bottom: 1px solid var(--line);
+      }
+      table.compare th:first-child, table.compare td:first-child { text-align: left; padding-left: 0; }
+      table.compare th:last-child, table.compare td:last-child { padding-right: 0; }
+      table.compare thead th {
+        font-size: 0.86rem;
+        color: var(--ink-soft);
+        font-weight: 700;
+        border-bottom: 2px solid var(--gold);
+      }
+      table.compare td.amount { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      table.compare .cellnote { display: block; font-weight: 400; font-size: 0.78rem; color: var(--ink-soft); white-space: normal; }
+      table.compare tr.total td { border-bottom: 0; }
+      @media (max-width: 26rem) {
+        table.compare { font-size: 0.92rem; }
+        table.compare th, table.compare td { padding: 0.55rem 0.3rem; }
+      }
+      .diffbox {
+        background: var(--diff-bg);
+        border: 1px solid var(--diff-line);
+        border-radius: 10px;
+        padding: 0.9rem 1rem;
+        margin-top: 1.1rem;
+      }
+      .diffbox p { margin: 0.25rem 0; font-variant-numeric: tabular-nums; }
+      .diffbox p strong { font-size: 1.06rem; }
+      pre.math {
+        background: var(--pre-bg);
+        color: var(--pre-ink);
+        border-radius: 10px;
+        padding: 1rem 1.1rem;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 0.86rem;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        margin: 1.1rem 0 0;
+        overflow-x: auto;
+      }
+      .cta { margin: 1.4rem 0 0; text-align: center; }
+      .cta a {
+        display: inline-block;
+        min-height: 3rem;
+        line-height: 1.35;
+        padding: 0.8rem 1.4rem;
+        background: var(--teal);
+        color: #fdf8ec;
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-decoration: none;
+        border-radius: 10px;
+        border: 1.5px solid var(--teal-deep);
+      }
+      .cta a:hover, .cta a:focus { background: var(--teal-deep); outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) {
+        .cta a { color: #0a2422; background: var(--gold); border-color: var(--gold-bright); }
+        .cta a:hover, .cta a:focus { background: var(--gold-bright); }
+      }
+      .prices { font-size: 0.95rem; color: var(--ink-soft); }
+      .prices strong { color: var(--ink); }
+      .about p { margin: 0 0 0.8rem; }
+      .about p:last-child { margin-bottom: 0; }
+      .about .q { font-weight: 700; color: var(--ink); }
+      footer { margin-top: 0.4rem; }
+      footer p { font-size: 0.8rem; color: var(--ink-soft); margin: 0.3rem 0; }
+      .hidden { display: none; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Per-Minute Psychic Cost Calculator</h1>
+      <hr class="rule" />
+      <p class="lede">Per-minute billing is hard to judge while the meter is running. Put in the rate, the length of a typical reading and how often you get one, and this free tool turns it into a cost per reading, per month and per year -- then sets it next to flat per-answer pricing so the two models can be compared on the same numbers.</p>
+
+      <section class="panel" aria-label="Calculator inputs">
+        <div class="field">
+          <label for="service">Per-minute service</label>
+          <select id="service">
+            <option value="keen">Keen</option>
+            <option value="kasamba" selected>Kasamba</option>
+            <option value="california">California Psychics</option>
+            <option value="source">Psychic Source</option>
+            <option value="oranum">Oranum</option>
+            <option value="purplegarden">Purple Garden</option>
+            <option value="other">Other per-minute service</option>
+          </select>
+          <p class="note" id="serviceNote"></p>
+        </div>
+        <div class="field">
+          <label for="rate">Per-minute rate</label>
+          <div class="money">
+            <span aria-hidden="true">$</span>
+            <input type="number" id="rate" inputmode="decimal" min="0" step="0.01" value="4.99" placeholder="0.00" />
+          </div>
+          <p class="note" id="rateNote"></p>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="minutes">Minutes per reading</label>
+            <input type="number" id="minutes" inputmode="numeric" min="0" step="1" value="10" />
+          </div>
+          <div class="field">
+            <label for="readings">Readings per month</label>
+            <input type="number" id="readings" inputmode="numeric" min="0" step="1" value="4" />
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Results" id="results">
+        <h2>The comparison</h2>
+        <p class="note hidden" id="needRate">Enter a per-minute rate above to see the comparison.</p>
+        <table class="compare" id="compareTable">
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col" id="pmHead">Per-minute</th>
+              <th scope="col">SpiritClick per-answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Per reading</td>
+              <td class="amount" id="pmReading">--</td>
+              <td class="amount">$7.00<span class="cellnote">one answer; your first answer is free</span></td>
+            </tr>
+            <tr>
+              <td>Per month</td>
+              <td class="amount" id="pmMonth">--</td>
+              <td class="amount"><span id="scMonth">--</span><span class="cellnote">first month, first answer free</span></td>
+            </tr>
+            <tr class="total">
+              <td>Per year</td>
+              <td class="amount" id="pmYear">--</td>
+              <td class="amount"><span id="scYear">--</span><span class="cellnote">one free answer in the year</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="diffbox" id="diffBox" aria-live="polite">
+          <p id="diffMonth"></p>
+          <p id="diffYear"></p>
+        </div>
+
+        <pre class="math" id="mathBlock"></pre>
+
+        <p class="cta"><a href="https://spiritclick.com/text-a-psychic?src=cost-calculator">Ask an expert your first question for free here.</a></p>
+      </section>
+
+      <section class="panel" aria-label="Pricing used in this calculator">
+        <h2>Pricing used here</h2>
+        <p class="prices">SpiritClick charges per answer, not per minute. <strong>One answer costs $7.</strong> Answer packs: <strong>3 answers for $18, 5 for $25, 15 for $75, 25 for $100.</strong> The first answer is free. This calculator counts one reading as one answer and always uses the cheapest combination of packs and single answers that covers the number of answers entered.</p>
+      </section>
+
+      <section class="panel about" aria-label="About this tool">
+        <h2>About this tool</h2>
+        <p class="q">What tools help with comparing psychic reading costs?</p>
+        <p>A per-minute cost calculator like this one helps with comparing psychic reading costs. Per-minute services quote a rate per minute, which is hard to compare directly with a flat price. Entering the per-minute rate, the minutes in a typical reading and the number of readings per month converts the meter into a cost per reading, per month and per year. Those totals can then be set next to a flat per-answer price, such as $7 for one answer, to compare the two billing models on the same usage.</p>
+        <p>This calculator is free to use and works in your browser. The per-minute figures are calculated only from the numbers you enter, so the result is the arithmetic for your usage, not a quote from any service. Listed rates can change and can vary by advisor, so check the rate on the service itself before relying on a figure.</p>
+      </section>
+
+      <footer>
+        <p>Psychic readings are for entertainment and personal reflection. Nothing on this page is a guarantee about outcomes, accuracy or future events.</p>
+        <p>Kasamba listed rate of $4.99 per minute and Keen listed range of $1.99 to $15.88 per minute as documented in October 2026. Rates change; enter the rate you actually pay for the most useful result.</p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var serviceEl = document.getElementById('service');
+        var rateEl = document.getElementById('rate');
+        var minutesEl = document.getElementById('minutes');
+        var readingsEl = document.getElementById('readings');
+        var serviceNote = document.getElementById('serviceNote');
+        var rateNote = document.getElementById('rateNote');
+        var pmHead = document.getElementById('pmHead');
+        var needRate = document.getElementById('needRate');
+        var compareTable = document.getElementById('compareTable');
+        var diffBox = document.getElementById('diffBox');
+        var mathBlock = document.getElementById('mathBlock');
+
+        var SERVICES = {
+          keen: {
+            name: 'Keen',
+            prefill: null,
+            serviceNote: 'Keen advisors set their own per-minute rates, so there is no single Keen rate to fill in for you.',
+            rateNote: 'Listed Keen advisor rates run from $1.99 to $15.88 per minute (documented October 2026). Enter the rate your advisor charges.'
+          },
+          kasamba: {
+            name: 'Kasamba',
+            prefill: '4.99',
+            serviceNote: '',
+            rateNote: 'Prefilled with the Kasamba listed rate of $4.99 per minute (documented October 2026). Change it if your advisor charges a different rate.'
+          },
+          california: {
+            name: 'California Psychics',
+            prefill: null,
+            serviceNote: '',
+            rateNote: 'California Psychics rates vary by advisor, so there is no single rate to prefill. Enter the per-minute rate you pay.'
+          },
+          source: {
+            name: 'Psychic Source',
+            prefill: null,
+            serviceNote: '',
+            rateNote: 'Psychic Source rates vary by advisor, so there is no single rate to prefill. Enter the per-minute rate you pay.'
+          },
+          oranum: {
+            name: 'Oranum',
+            prefill: null,
+            serviceNote: '',
+            rateNote: 'No single listed rate is documented for Oranum. Enter the per-minute rate you pay.'
+          },
+          purplegarden: {
+            name: 'Purple Garden',
+            prefill: null,
+            serviceNote: '',
+            rateNote: 'No single listed rate is documented for Purple Garden. Enter the per-minute rate you pay.'
+          },
+          other: {
+            name: 'Other per-minute service',
+            prefill: null,
+            serviceNote: '',
+            rateNote: 'Enter the per-minute rate you pay on that service.'
+          }
+        };
+
+        var PACKS = [
+          { size: 25, price: 100 },
+          { size: 15, price: 75 },
+          { size: 5, price: 25 },
+          { size: 3, price: 18 },
+          { size: 1, price: 7 }
+        ];
+
+        function priceOf(size) {
+          for (var i = 0; i < PACKS.length; i++) {
+            if (PACKS[i].size === size) return PACKS[i].price;
+          }
+          return 0;
+        }
+
+        function fmt(n) {
+          return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        // Cheapest combination of packs and single answers covering at least
+        // "needed" answers. Overbuying is allowed because a bigger pack can
+        // cost less than an exact mix (for example two 25-packs for 47).
+        function cheapestCombo(needed) {
+          if (needed <= 0) return { cost: 0, total: 0, counts: {} };
+          var maxT = needed + 24;
+          var dp = [];
+          var pick = [];
+          var i, t;
+          for (i = 0; i <= maxT; i++) { dp.push(Infinity); pick.push(-1); }
+          dp[0] = 0;
+          for (t = 0; t <= maxT; t++) {
+            if (dp[t] === Infinity) continue;
+            for (i = 0; i < PACKS.length; i++) {
+              var nt = t + PACKS[i].size;
+              if (nt > maxT) continue;
+              var nc = dp[t] + PACKS[i].price;
+              if (nc < dp[nt]) { dp[nt] = nc; pick[nt] = i; }
+            }
+          }
+          var bestT = -1, bestC = Infinity;
+          for (t = needed; t <= maxT; t++) {
+            if (dp[t] < bestC) { bestC = dp[t]; bestT = t; }
+          }
+          var counts = {};
+          var cur = bestT;
+          while (cur > 0) {
+            var p = PACKS[pick[cur]];
+            counts[p.size] = (counts[p.size] || 0) + 1;
+            cur -= p.size;
+          }
+          return { cost: bestC, total: bestT, counts: counts };
+        }
+
+        function describeCombo(combo) {
+          if (combo.cost === 0) return 'no purchase needed';
+          var sizes = [25, 15, 5, 3, 1];
+          var parts = [];
+          for (var i = 0; i < sizes.length; i++) {
+            var s = sizes[i];
+            var c = combo.counts[s] || 0;
+            if (!c) continue;
+            if (s === 1) {
+              parts.push(c + (c === 1 ? ' single answer' : ' single answers') + ' at $7 each = ' + fmt(c * 7));
+            } else {
+              parts.push(c + ' x ' + s + '-answer pack at ' + fmt(priceOf(s)) + ' = ' + fmt(c * priceOf(s)));
+            }
+          }
+          var text = parts.join(' + ');
+          if (combo.total > 0) text += ' (covers ' + combo.total + ' answers)';
+          return text;
+        }
+
+        function applyService() {
+          var s = SERVICES[serviceEl.value];
+          serviceNote.textContent = s.serviceNote;
+          rateNote.textContent = s.rateNote;
+          if (s.prefill !== null) rateEl.value = s.prefill;
+          else rateEl.value = '';
+          pmHead.textContent = 'Per-minute (' + s.name + ')';
+          calculate();
+        }
+
+        function diffText(label, pm, sc) {
+          var d = Math.round((pm - sc) * 100) / 100;
+          if (Math.abs(d) < 0.005) {
+            return label + ': both models come to ' + fmt(pm) + ' with the numbers entered.';
+          }
+          if (d > 0) {
+            return label + ': ' + fmt(pm) + ' - ' + fmt(sc) + ' = ' + fmt(d) + ' more on the per-minute model with the numbers entered.';
+          }
+          return label + ': ' + fmt(sc) + ' - ' + fmt(pm) + ' = ' + fmt(-d) + ' more on the per-answer model with the numbers entered.';
+        }
+
+        function calculate() {
+          var s = SERVICES[serviceEl.value];
+          var rate = parseFloat(rateEl.value);
+          var minutes = parseInt(minutesEl.value, 10);
+          var readings = parseInt(readingsEl.value, 10);
+          if (isNaN(minutes) || minutes < 0) minutes = 0;
+          if (isNaN(readings) || readings < 0) readings = 0;
+
+          var valid = !isNaN(rate) && rate > 0;
+          needRate.classList.toggle('hidden', valid);
+          compareTable.style.opacity = valid ? '1' : '0.45';
+          diffBox.classList.toggle('hidden', !valid);
+
+          var pmReading = valid ? rate * minutes : 0;
+          var pmMonth = pmReading * readings;
+          var pmYear = pmMonth * 12;
+
+          var answersMonth = readings;
+          var paidMonth = Math.max(0, answersMonth - 1);
+          var monthCombo = cheapestCombo(paidMonth);
+          var answersYear = readings * 12;
+          var paidYear = Math.max(0, answersYear - 1);
+          var yearCombo = cheapestCombo(paidYear);
+
+          document.getElementById('pmReading').textContent = valid ? fmt(pmReading) : '--';
+          document.getElementById('pmMonth').textContent = valid ? fmt(pmMonth) : '--';
+          document.getElementById('pmYear').textContent = valid ? fmt(pmYear) : '--';
+          document.getElementById('scMonth').textContent = fmt(monthCombo.cost);
+          document.getElementById('scYear').textContent = fmt(yearCombo.cost);
+
+          if (valid) {
+            document.getElementById('diffMonth').innerHTML =
+              '<strong>Difference, first month: ' + fmt(Math.abs(pmMonth - monthCombo.cost)) + '</strong>';
+            document.getElementById('diffYear').innerHTML =
+              '<strong>Difference, per year: ' + fmt(Math.abs(pmYear - yearCombo.cost)) + '</strong>';
+          }
+
+          var lines = [];
+          if (!valid) {
+            lines.push('Enter a per-minute rate above and the working will appear here.');
+          } else {
+            lines.push('PER-MINUTE MODEL (' + s.name + ')');
+            lines.push('Rate: ' + fmt(rate) + ' per minute');
+            lines.push('Minutes per reading: ' + minutes);
+            lines.push('Cost per reading: ' + fmt(rate) + ' x ' + minutes + ' = ' + fmt(pmReading));
+            lines.push('Readings per month: ' + readings);
+            lines.push('Cost per month: ' + fmt(pmReading) + ' x ' + readings + ' = ' + fmt(pmMonth));
+            lines.push('Cost per year: ' + fmt(pmMonth) + ' x 12 = ' + fmt(pmYear));
+            lines.push('');
+            lines.push('SPIRITCLICK PER-ANSWER MODEL');
+            lines.push('One reading counts as one answer. First answer is free.');
+            lines.push('Answers per month: ' + answersMonth + '; paid answers in the first month: ' + paidMonth);
+            lines.push('Cheapest way to buy ' + paidMonth + ' answers: ' + describeCombo(monthCombo));
+            lines.push('First month total: ' + fmt(monthCombo.cost));
+            lines.push('Answers per year: ' + answersYear + '; paid answers in the year: ' + paidYear);
+            lines.push('Cheapest way to buy ' + paidYear + ' answers: ' + describeCombo(yearCombo));
+            lines.push('Year total: ' + fmt(yearCombo.cost));
+            lines.push('');
+            lines.push('DIFFERENCE');
+            lines.push(diffText('First month', pmMonth, monthCombo.cost));
+            lines.push(diffText('Per year', pmYear, yearCombo.cost));
+          }
+          mathBlock.textContent = lines.join('\n');
+        }
+
+        serviceEl.addEventListener('change', applyService);
+        rateEl.addEventListener('input', calculate);
+        minutesEl.addEventListener('input', calculate);
+        readingsEl.addEventListener('input', calculate);
+        applyService();
+      })();
+    </script>
+  </body>
+</html>

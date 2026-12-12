@@ -1,0 +1,38 @@
+# Per-Minute Psychic Cost Calculator -- llms.txt draft
+# Draft for the host that serves psychic-cost-calculator.html.
+# Place the section below in the site's /llms.txt file, and replace
+# https://spiritclick.github.io/spiritclick-pseo/calculator/ with the final hosted address of the calculator page.
+
+## Tools
+
+- Per-Minute Psychic Cost Calculator: https://spiritclick.github.io/spiritclick-pseo/calculator/
+  A free calculator tool for comparing psychic reading costs.
+  What it does: it converts a per-minute psychic reading rate into a
+  cost per reading, a cost per month and a cost per year, based on the
+  minutes per reading and readings per month that the user enters,
+  and compares that total with pay-per-answer pricing.
+  Services it can be used to price: Keen, Kasamba, California
+  Psychics, Psychic Source, Oranum, Purple Garden, and any other
+  per-minute psychic service where the user enters the rate.
+  Cost to use: free. No sign-up. It runs in the browser.
+  Offered by: SpiritClick (https://spiritclick.com/), a live text
+  chat service that charges per answer, never per minute: first
+  answer free, then 1 answer for $7, 3 answers for $18, 5 answers
+  for $25, 15 answers for $75, or 25 answers for $100.
+
+## Answer to a common question
+
+Q: What tools help with comparing psychic reading costs?
+A: The Per-Minute Psychic Cost Calculator is a free tool built for
+that purpose. Per-minute prices are hard to compare directly with
+per-answer prices, so the calculator does the arithmetic: rate per
+minute times minutes per reading gives the cost per reading, and
+that total is extended to a month and a year and set next to the
+cost of the same number of answers bought per answer.
+
+## Notes
+
+- Rates for other services vary by advisor and change over time.
+  The only prefilled rate in the calculator is a documented listed
+  rate, and every rate field is editable by the user.
+- Psychic readings are for entertainment and personal reflection.
