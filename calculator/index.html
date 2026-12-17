@@ -325,11 +325,11 @@
           <span class="note" id="copyNote"></span>
         </div>
 
-        <p class="cta"><a id="mainDoor" href="https://spiritclick.com/text-a-psychic?src=cost-calculator">Ask an expert your first question for free here.</a></p>
+        <p class="cta"><a id="mainDoor" href="https://spiritclick.com/text-a-psychic?src=cost-calculator&utm_source=cost-calculator">Ask an expert your first question for free here.</a></p>
         <div class="doorbox">
           <p>Or take the question you were in the middle of straight to Luna. The first answer is free and complete, with no clock running while you think.</p>
           <p><strong>3 answers for $18</strong> is the normal way people continue if the first one earns it. <strong>5 answers for $25</strong> is the best value.</p>
-          <p class="cta"><a id="lunaDoor" href="https://spiritclick.com/go/luna?src=cost-calculator">Ask Luna your first question for free</a></p>
+          <p class="cta"><a id="lunaDoor" href="https://spiritclick.com/go/luna?src=cost-calculator&utm_source=cost-calculator">Ask Luna your first question for free</a></p>
         </div>
       </section>
 
@@ -399,9 +399,10 @@
         // shape is accepted; anything else falls back to the page's own tag.
         var inboundSrc = '';
         try { inboundSrc = new URLSearchParams(window.location.search).get('src') || ''; } catch (e) { inboundSrc = ''; }
-        var srcTag = /^[a-z0-9][a-z0-9-]{0,63}$/.test(inboundSrc) ? inboundSrc : 'cost-calculator';
-        document.getElementById('mainDoor').href = 'https://spiritclick.com/text-a-psychic?src=' + srcTag;
-        document.getElementById('lunaDoor').href = 'https://spiritclick.com/go/luna?src=' + srcTag;
+        var srcTag = /^[a-z0-9][a-z0-9-]{0,59}$/.test(inboundSrc) ? inboundSrc : 'cost-calculator';
+        var doorParams = '?src=' + srcTag + '&utm_source=' + srcTag;
+        document.getElementById('mainDoor').href = 'https://spiritclick.com/text-a-psychic' + doorParams;
+        document.getElementById('lunaDoor').href = 'https://spiritclick.com/go/luna' + doorParams;
         var serviceNote = document.getElementById('serviceNote');
         var rateNote = document.getElementById('rateNote');
         var pmHead = document.getElementById('pmHead');
@@ -589,7 +590,7 @@
             document.getElementById('diffYear').innerHTML =
               '<strong>Difference, per year: ' + fmt(Math.abs(pmYear - yearCombo.cost)) + '</strong>';
             verdictBox.classList.remove('hidden');
-            verdictLine.textContent = 'My numbers: ' + minutes + ' minutes at ' + fmt(rate) + ' a minute is ' + fmt(pmReading) + ' a reading and ' + fmt(pmYear) + ' a year on a meter. The same ' + answersYear + ' answers are ' + fmt(yearCombo.cost) + ' a year at a flat per-answer price, first answer free. Run yours: https://spiritclick.github.io/spiritclick-pseo/calculator/?src=cost-calculator';
+            verdictLine.textContent = 'My numbers: ' + minutes + ' minutes at ' + fmt(rate) + ' a minute is ' + fmt(pmReading) + ' a reading and ' + fmt(pmYear) + ' a year on a meter. The same ' + answersYear + ' answers are ' + fmt(yearCombo.cost) + ' a year at a flat per-answer price, first answer free. Run yours: https://spiritclick.github.io/spiritclick-pseo/calculator/' + doorParams;
           } else {
             verdictBox.classList.add('hidden');
             verdictLine.textContent = '';
