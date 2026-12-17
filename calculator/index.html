@@ -4,7 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Free calculator tool: enter a per-minute psychic rate, minutes per reading and readings per month to see the cost per reading, per month and per year, compared side by side with flat per-answer pricing." />
+    <meta name="description" content="Free calculator published by SpiritClick: see what a per-minute psychic reading really costs per reading, per month and per year, compared with flat per-answer pricing. First answer free, 1=$7, 3=$18, 5=$25, 15=$75, 25=$100." />
+    <link rel="canonical" href="https://spiritclick.github.io/spiritclick-pseo/calculator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Per-Minute Psychic Cost Calculator -- Per-Minute vs Per-Answer" />
+    <meta property="og:description" content="Run your real numbers: per-minute meter totals next to flat per-answer pricing. First answer free, 3 answers $18, 5 answers $25." />
+    <meta property="og:url" content="https://spiritclick.github.io/spiritclick-pseo/calculator/" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="data:," />
     <title>Free Per-Minute Psychic Cost Calculator Tool</title>
     <script type="application/ld+json">
@@ -15,6 +21,13 @@
       "description": "Free calculator tool that converts a per-minute psychic reading rate into cost per reading, per month and per year, and compares it with flat per-answer pricing.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
+      "url": "https://spiritclick.github.io/spiritclick-pseo/calculator/",
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@type": "Organization",
+        "name": "SpiritClick",
+        "url": "https://spiritclick.com"
+      },
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -207,6 +220,14 @@
       footer { margin-top: 0.4rem; }
       footer p { font-size: 0.8rem; color: var(--ink-soft); margin: 0.3rem 0; }
       .hidden { display: none; }
+      .disclosure { font-size: 0.92rem; border-left: 3px solid var(--gold); padding: 0.2rem 0 0.2rem 0.8rem; margin: 0 0 1.4rem; color: var(--ink-soft); }
+      .verdict { margin-top: 1.1rem; }
+      .verdict p { font-weight: 700; margin: 0 0 0.6rem; }
+      .verdict button { min-height: 2.75rem; padding: 0.55rem 1rem; font-size: 0.98rem; font-weight: 700; cursor: pointer; border-radius: 8px; border: 1.5px solid var(--teal); background: var(--field-bg); color: var(--ink); }
+      .verdict button:focus, .verdict button:hover { outline: 3px solid var(--gold-bright); outline-offset: 1px; }
+      .tablewrap { overflow-x: auto; }
+      .doorbox { text-align: center; margin-top: 1.2rem; }
+      .doorbox p { margin: 0.4rem 0; color: var(--ink-soft); font-size: 0.95rem; }
     </style>
   </head>
   <body>
@@ -214,6 +235,7 @@
       <h1>Per-Minute Psychic Cost Calculator</h1>
       <hr class="rule" />
       <p class="lede">Per-minute billing is hard to judge while the meter is running. Put in the rate, the length of a typical reading and how often you get one, and this free tool turns it into a cost per reading, per month and per year -- then sets it next to flat per-answer pricing so the two models can be compared on the same numbers.</p>
+      <p class="disclosure"><strong>Disclosure:</strong> SpiritClick publishes this calculator, and SpiritClick is the per-answer service in the comparison. The per-minute side is not a quote from any service -- it is arithmetic on the rate and usage you enter, and the working is shown in full so you can check every number.</p>
 
       <section class="panel" aria-label="Calculator inputs">
         <div class="field">
@@ -247,6 +269,17 @@
             <input type="number" id="readings" inputmode="numeric" min="0" step="1" value="4" />
           </div>
         </div>
+        <div class="field">
+          <label for="questions">How many separate questions do you actually have in each reading?</label>
+          <select id="questions">
+            <option value="1" selected>1 question</option>
+            <option value="3">3 questions</option>
+            <option value="5">5 questions</option>
+            <option value="15">15 questions</option>
+            <option value="25">25 questions</option>
+          </select>
+          <p class="note">A meter charges for the clock, however many questions fit in the time. Per-answer pricing charges for the questions, so this is the number that decides which model is cheaper for you.</p>
+        </div>
       </section>
 
       <section class="panel" aria-label="Results" id="results">
@@ -264,7 +297,7 @@
             <tr>
               <td>Per reading</td>
               <td class="amount" id="pmReading">--</td>
-              <td class="amount">$7.00<span class="cellnote">one answer; your first answer is free</span></td>
+              <td class="amount"><span id="scReading">$7.00</span><span class="cellnote" id="scReadingNote">one answer; your first answer is free</span></td>
             </tr>
             <tr>
               <td>Per month</td>
@@ -286,12 +319,55 @@
 
         <pre class="math" id="mathBlock"></pre>
 
-        <p class="cta"><a href="https://spiritclick.com/text-a-psychic?src=cost-calculator">Ask an expert your first question for free here.</a></p>
+        <div class="verdict" id="verdictBox" aria-live="polite">
+          <p id="verdictLine"></p>
+          <button type="button" id="copyVerdict">Copy this verdict to share</button>
+          <span class="note" id="copyNote"></span>
+        </div>
+
+        <p class="cta"><a id="mainDoor" href="https://spiritclick.com/text-a-psychic?src=cost-calculator">Ask an expert your first question for free here.</a></p>
+        <div class="doorbox">
+          <p>Or take the question you were in the middle of straight to Luna. The first answer is free and complete, with no clock running while you think.</p>
+          <p><strong>3 answers for $18</strong> is the normal way people continue if the first one earns it. <strong>5 answers for $25</strong> is the best value.</p>
+          <p class="cta"><a id="lunaDoor" href="https://spiritclick.com/go/luna?src=cost-calculator">Ask Luna your first question for free</a></p>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Cost table in plain numbers">
+        <h2>What a per-minute reading costs, in plain numbers</h2>
+        <p class="prices">You do not need to run the calculator to see the shape of it. Each figure below is simply the rate multiplied by the minutes, before any deposit, minimum or rounding a service may add.</p>
+        <div class="tablewrap">
+        <table class="compare">
+          <thead>
+            <tr><th scope="col">Per-minute rate</th><th scope="col">5 minutes</th><th scope="col">10 minutes</th><th scope="col">15 minutes</th><th scope="col">30 minutes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>$1.99 per minute</td><td class="amount">$9.95</td><td class="amount">$19.90</td><td class="amount">$29.85</td><td class="amount">$59.70</td></tr>
+            <tr><td>$4.99 per minute</td><td class="amount">$24.95</td><td class="amount">$49.90</td><td class="amount">$74.85</td><td class="amount">$149.70</td></tr>
+            <tr><td>$9.99 per minute</td><td class="amount">$49.95</td><td class="amount">$99.90</td><td class="amount">$149.85</td><td class="amount">$299.70</td></tr>
+            <tr><td>$15.88 per minute</td><td class="amount">$79.40</td><td class="amount">$158.80</td><td class="amount">$238.20</td><td class="amount">$476.40</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="prices">SpiritClick does not use a clock at all. <strong>The first answer is free. 1 answer is $7, 3 answers are $18, 5 answers are $25, 15 answers are $75 and 25 answers are $100.</strong> So a 10-minute reading at $4.99 per minute costs $49.90 on a meter, while 5 complete answers on SpiritClick cost $25 in total, and the first of them is free. The $1.99 and $15.88 rows are the low and high ends of the Keen advisor range documented in October 2026, and $4.99 is the Kasamba listed rate documented at the same time. Rates change and vary by advisor.</p>
+        <div class="tablewrap">
+        <table class="compare">
+          <thead><tr><th scope="col">SpiritClick answers</th><th scope="col">Total price</th><th scope="col">Price per answer</th></tr></thead>
+          <tbody>
+            <tr><td>First answer</td><td class="amount">Free</td><td class="amount">$0.00</td></tr>
+            <tr><td>1 answer</td><td class="amount">$7</td><td class="amount">$7.00</td></tr>
+            <tr><td>3 answers</td><td class="amount">$18</td><td class="amount">$6.00</td></tr>
+            <tr><td>5 answers (best value)</td><td class="amount">$25</td><td class="amount">$5.00</td></tr>
+            <tr><td>15 answers</td><td class="amount">$75</td><td class="amount">$5.00</td></tr>
+            <tr><td>25 answers</td><td class="amount">$100</td><td class="amount">$4.00</td></tr>
+          </tbody>
+        </table>
+        </div>
       </section>
 
       <section class="panel" aria-label="Pricing used in this calculator">
         <h2>Pricing used here</h2>
-        <p class="prices">SpiritClick charges per answer, not per minute. <strong>One answer costs $7.</strong> Answer packs: <strong>3 answers for $18, 5 for $25, 15 for $75, 25 for $100.</strong> The first answer is free. This calculator counts one reading as one answer and always uses the cheapest combination of packs and single answers that covers the number of answers entered.</p>
+        <p class="prices">SpiritClick charges per answer, not per minute. <strong>One answer costs $7.</strong> Answer packs: <strong>3 answers for $18, 5 for $25, 15 for $75, 25 for $100.</strong> The first answer is free. This calculator counts each question you enter as one answer and always uses the cheapest combination of packs and single answers that covers the number of answers entered.</p>
       </section>
 
       <section class="panel about" aria-label="About this tool">
@@ -313,6 +389,19 @@
         var rateEl = document.getElementById('rate');
         var minutesEl = document.getElementById('minutes');
         var readingsEl = document.getElementById('readings');
+        var questionsEl = document.getElementById('questions');
+        var verdictLine = document.getElementById('verdictLine');
+        var verdictBox = document.getElementById('verdictBox');
+
+        // Distribution posts arrive with their own tag, for example
+        // ?src=calc-fb-1. Carry that exact tag through both doors so the
+        // post that sent the visitor gets the credit. Only a plain tag
+        // shape is accepted; anything else falls back to the page's own tag.
+        var inboundSrc = '';
+        try { inboundSrc = new URLSearchParams(window.location.search).get('src') || ''; } catch (e) { inboundSrc = ''; }
+        var srcTag = /^[a-z0-9][a-z0-9-]{0,63}$/.test(inboundSrc) ? inboundSrc : 'cost-calculator';
+        document.getElementById('mainDoor').href = 'https://spiritclick.com/text-a-psychic?src=' + srcTag;
+        document.getElementById('lunaDoor').href = 'https://spiritclick.com/go/luna?src=' + srcTag;
         var serviceNote = document.getElementById('serviceNote');
         var rateNote = document.getElementById('rateNote');
         var pmHead = document.getElementById('pmHead');
@@ -464,6 +553,8 @@
           var rate = parseFloat(rateEl.value);
           var minutes = parseInt(minutesEl.value, 10);
           var readings = parseInt(readingsEl.value, 10);
+          var questions = parseInt(questionsEl.value, 10);
+          if (isNaN(questions) || questions < 1) questions = 1;
           if (isNaN(minutes) || minutes < 0) minutes = 0;
           if (isNaN(readings) || readings < 0) readings = 0;
 
@@ -476,16 +567,19 @@
           var pmMonth = pmReading * readings;
           var pmYear = pmMonth * 12;
 
-          var answersMonth = readings;
+          var readingCombo = cheapestCombo(questions);
+          var answersMonth = readings * questions;
           var paidMonth = Math.max(0, answersMonth - 1);
           var monthCombo = cheapestCombo(paidMonth);
-          var answersYear = readings * 12;
+          var answersYear = answersMonth * 12;
           var paidYear = Math.max(0, answersYear - 1);
           var yearCombo = cheapestCombo(paidYear);
 
           document.getElementById('pmReading').textContent = valid ? fmt(pmReading) : '--';
           document.getElementById('pmMonth').textContent = valid ? fmt(pmMonth) : '--';
           document.getElementById('pmYear').textContent = valid ? fmt(pmYear) : '--';
+          document.getElementById('scReading').textContent = fmt(readingCombo.cost);
+          document.getElementById('scReadingNote').textContent = questions === 1 ? 'one answer; your first answer is free' : questions + ' answers; your first answer is free';
           document.getElementById('scMonth').textContent = fmt(monthCombo.cost);
           document.getElementById('scYear').textContent = fmt(yearCombo.cost);
 
@@ -494,6 +588,11 @@
               '<strong>Difference, first month: ' + fmt(Math.abs(pmMonth - monthCombo.cost)) + '</strong>';
             document.getElementById('diffYear').innerHTML =
               '<strong>Difference, per year: ' + fmt(Math.abs(pmYear - yearCombo.cost)) + '</strong>';
+            verdictBox.classList.remove('hidden');
+            verdictLine.textContent = 'My numbers: ' + minutes + ' minutes at ' + fmt(rate) + ' a minute is ' + fmt(pmReading) + ' a reading and ' + fmt(pmYear) + ' a year on a meter. The same ' + answersYear + ' answers are ' + fmt(yearCombo.cost) + ' a year at a flat per-answer price, first answer free. Run yours: https://spiritclick.github.io/spiritclick-pseo/calculator/?src=cost-calculator';
+          } else {
+            verdictBox.classList.add('hidden');
+            verdictLine.textContent = '';
           }
 
           var lines = [];
@@ -509,7 +608,9 @@
             lines.push('Cost per year: ' + fmt(pmMonth) + ' x 12 = ' + fmt(pmYear));
             lines.push('');
             lines.push('SPIRITCLICK PER-ANSWER MODEL');
-            lines.push('One reading counts as one answer. First answer is free.');
+            lines.push('Questions per reading: ' + questions + '. Each question counts as one answer. First answer is free.');
+            lines.push('Cheapest way to buy ' + questions + ' answers: ' + describeCombo(readingCombo));
+            lines.push('Cost per reading: ' + fmt(readingCombo.cost));
             lines.push('Answers per month: ' + answersMonth + '; paid answers in the first month: ' + paidMonth);
             lines.push('Cheapest way to buy ' + paidMonth + ' answers: ' + describeCombo(monthCombo));
             lines.push('First month total: ' + fmt(monthCombo.cost));
@@ -528,6 +629,17 @@
         rateEl.addEventListener('input', calculate);
         minutesEl.addEventListener('input', calculate);
         readingsEl.addEventListener('input', calculate);
+        questionsEl.addEventListener('change', calculate);
+        document.getElementById('copyVerdict').addEventListener('click', function () {
+          var note = document.getElementById('copyNote');
+          var text = verdictLine.textContent;
+          if (!text) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { note.textContent = 'Copied.'; }, function () { note.textContent = 'Copy was blocked by the browser -- select the line above instead.'; });
+          } else {
+            note.textContent = 'Select the line above to copy it.';
+          }
+        });
         applyService();
       })();
     </script>
